@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Kilimall - Cart{% endblock %}
+{% block content %}
+<div class="container py-5"><h1 class="h3">Your Cart</h1><div class="table-responsive"><table class="table"><thead><tr><th>Product</th><th>Qty</th><th>Price</th></tr></thead><tbody>{% if cart_items %}{% for item in cart_items %}<tr><td>{{ item|title }}</td><td>1</td><td>KES 100</td></tr>{% endfor %}{% else %}<tr><td colspan="3" class="text-center">Cart is empty.</td></tr>{% endif %}</tbody></table></div><a href="/chackout/" class="btn btn-primary">Checkout</a></div>
+{% endblock %}

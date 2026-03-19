@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Kilimall - Home{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center">
+    <div class="col-lg-6">
+      <h1 class="display-4">Kilimall – Shop groceries, electronics & fashion</h1>
+      <p class="lead">Fast delivery, secure payments, daily deals.</p>
+      <div class="d-flex flex-wrap gap-2">
+        {% for cat in categories %}<a href="/shop/?category={{ cat.slug }}" class="btn btn-outline-primary btn-sm">{{ cat.name }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-6"><img class="img-fluid rounded" src="/static/img/hero-img-1.png" alt="hero"></div>
+  </div>
+</div>
+<section class="container pb-5"><h2 class="h4 mb-3">Featured Items</h2><div class="row g-3">{% for product in products|slice:":6" %}<div class="col-md-4"><div class="card h-100"><img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}"><div class="card-body"><h5>{{ product.name }}</h5><p class="text-success">KES {{ product.price }}</p></div></div></div>{% endfor %}</div></section>
+{% endblock %}

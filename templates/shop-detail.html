@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Kilimall - {{ product.name }}{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row"><div class="col-lg-6"><img src="{{ product.image }}" class="img-fluid rounded" alt="{{ product.name }}"></div><div class="col-lg-6"><h1 class="h3">{{ product.name }}</h1><p class="text-success fw-bold">KES {{ product.price }}</p><p>{{ product.description }}</p><p>Category: {{ product.category|title }}</p><a href="/add-to-cart/?item={{ product.slug }}&next=/shop-detail/?slug={{ product.slug }}" class="btn btn-primary">Add to cart</a></div></div></div>
+{% endblock %}

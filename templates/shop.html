@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Kilimall - Shop{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="p-3 border rounded">
+        <h6>Categories</h6>
+        {% for cat in categories %}
+        <a class="d-block mb-2 text-decoration-none {% if active_category == cat.slug %}fw-bold text-primary{% endif %}" href="/shop/?category={{ cat.slug }}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-9">
+      <div class="row g-3">
+        {% for product in products %}
+        <div class="col-md-6 col-xl-4">
+          <div class="card h-100">
+            <img src="{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+            <div class="card-body">
+              <h5>{{ product.name }}</h5>
+              <p class="text-success">KES {{ product.price }}</p>
+              <a href="/add-to-cart/?item={{ product.slug }}&next=/shop/" class="btn btn-sm btn-primary">Add</a>
+              <a href="/shop-detail/?slug={{ product.slug }}" class="btn btn-sm btn-outline-secondary">Detail</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% if products|length == 0 %}
+        <div class="col-12">
+          <div class="alert alert-warning">No products found.</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
